@@ -1,0 +1,70 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number: 3 (0x3)
+        Signature Algorithm: sha256WithRSAEncryption
+        Issuer: C=US, ST=Michigan, L=Ann Arbor, O=University of Michigan, OU=473 Hydroponics, CN=Hydroponics/emailAddress=sjungeun@umich.edu
+        Validity
+            Not Before: Oct 11 21:04:14 2026 GMT
+            Not After : Oct 11 21:04:14 2027 GMT
+        Subject: C=US, ST=Michigan, O=University of Michigan, OU=473 Hydroponics, CN=server/emailAddress=sjungeun@umich.edu
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+                Modulus:
+                    b6:1b:5d:4d:25:f8:4d:6b:b5:2c:d2:ae:06:2f:39:73:
+                    d0:da:ad:f3:dd:c2:c9:21:a3:58:a6:cf:21:6d:9c:64:
+                    f4:26:a1:3a:6f:86:6f:46:4e:c0:55:07:8a:6c:10:ec:
+                    e0:5a:6f:12:ca:e3:37:88:35:c8:9f:35:7c:ed:25:86:
+                    5e:86:69:a7:ea:f5:4a:92:0d:cf:6e:f7:83:bc:16:a9:
+                    f1:d3:4f:94:71:be:6e:f1:5f:9e:2b:10:80:91:22:48:
+                    93:21:38:d7:6b:e5:c8:e7:c6:3f:fa:68:73:59:da:7d:
+                    2e:92:25:15:d1:ef:18:83:8a:51:f9:d0:15:4c:68:06:
+                    f7:37:67:f7:29:92:4f:cf:4c:01:da:f4:0e:fb:f4:1c:
+                    cc:ed:49:9c:12:54:ca:59:85:e0:7d:1b:d6:bb:e3:58:
+                    f7:d8:54:c7:56:85:af:39:e9:23:62:2a:4c:a1:d8:ed:
+                    64:58:58:cc:1a:7e:66:61:45:a8:0c:21:6b:7e:f8:68:
+                    76:39:09:31:05:17:5d:30:59:6e:a1:14:58:14:cd:e8:
+                    9d:36:a2:b7:dd:c7:89:05:e4:6f:a9:c2:b0:7a:96:fe:
+                    0f:91:53:02:2d:1c:0f:12:e8:6c:47:cb:d6:b7:71:2c:
+                    d9:e2:53:e8:b1:bb:1a:de:1a:87:a0:6e:bc:31:a8:db
+                Exponent: 65537 (0x10001)
+        X509v3 extensions:
+            X509v3 Extended Key Usage: 
+                TLS Web Server Authentication
+    Signature Algorithm: sha256WithRSAEncryption
+    Signature Value:
+        af:24:64:d3:cd:3f:ff:99:a2:b1:68:50:7a:83:15:52:ce:80:cf:e1:3d:1f:a8:e9:
+        67:63:6a:2c:fa:b6:82:94:30:b6:1d:39:9d:d2:71:22:07:bf:cb:fd:ed:63:bb:ba:
+        1e:e8:d3:42:44:4c:7e:fb:34:fd:a8:ab:b2:ed:62:87:a3:83:b7:7f:3b:35:2e:ae:
+        9f:44:02:c0:11:66:e2:fc:f8:6e:a8:05:fa:3b:a1:b5:42:5b:63:4e:aa:ec:19:68:
+        5a:7b:d5:10:fc:bf:d4:67:c2:79:82:d4:b6:1f:11:70:06:e5:f4:44:2e:22:89:4a:
+        c0:1b:4c:75:51:14:b6:11:82:aa:67:42:dd:97:86:0f:99:cc:45:4b:49:23:c3:09:
+        57:d0:12:62:fe:d1:b2:a1:79:86:e8:7c:a7:0d:0d:0d:8e:99:a4:05:08:4e:cc:a3:
+        80:47:ba:51:22:b7:3a:93:25:d5:36:e6:8e:8c:6d:d8:37:eb:17:a0:71:fb:77:5a:
+        eb:88:46:6e:64:8b:f9:d3:96:9c:54:71:5a:f5:96:e0:17:b9:12:03:c5:28:c4:b1:
+        4f:88:da:95:a3:d4:f7:6a:b6:6a:23:87:04:07:9c:d3:43:72:c1:b8:2d:d2:40:38:
+        a5:74:eb:b0:97:df:b9:d3:0b:a2:df:fa:1a:b4:e6:97
+-----BEGIN CERTIFICATE-----
+MIIDyzCCArOgAwIBAgIBAzANBgkqhkiG9w0BAQsFADCBqDELMAkGA1UEBhMCVVMx
+ETAPBgNVBAgMCE1pY2hpZ2FuMRIwEAYDVQQHDAlBbm4gQXJib3IxHzAdBgNVBAoM
+FlVuaXZlcnNpdHkgb2YgTWljaGlnYW4xGDAWBgNVBAsMDzQ3MyBIeWRyb3Bvbmlj
+czEUMBIGA1UEAwwLSHlkcm9wb25pY3MxITAfBgkqhkiG9w0BCQEWEnNqdW5nZXVu
+QHVtaWNoLmVkdTAeFw0yNjEwMTEyMTA0MTRaFw0yNzEwMTEyMTA0MTRaMIGPMQsw
+CQYDVQQGEwJVUzERMA8GA1UECAwITWljaGlnYW4xHzAdBgNVBAoMFlVuaXZlcnNp
+dHkgb2YgTWljaGlnYW4xGDAWBgNVBAsMDzQ3MyBIeWRyb3BvbmljczEPMA0GA1UE
+AwwGc2VydmVyMSEwHwYJKoZIhvcNAQkBFhJzanVuZ2V1bkB1bWljaC5lZHUwggEi
+MA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQC2G11NJfhNa7Us0q4GLzlz0Nqt
+893CySGjWKbPIW2cZPQmoTpvhm9GTsBVB4psEOzgWm8SyuM3iDXInzV87SWGXoZp
+p+r1SpINz273g7wWqfHTT5Rxvm7xX54rEICRIkiTITjXa+XI58Y/+mhzWdp9LpIl
+FdHvGIOKUfnQFUxoBvc3Z/cpkk/PTAHa9A779BzM7UmcElTKWYXgfRvWu+NY99hU
+x1aFrznpI2IqTKHY7WRYWMwafmZhRagMIWt++Gh2OQkxBRddMFluoRRYFM3onTai
+t93HiQXkb6nCsHqW/g+RUwItHA8S6GxHy9a3cSzZ4lPosbsa3hqHoG68MajbAgMB
+AAGjFzAVMBMGA1UdJQQMMAoGCCsGAQUFBwMBMA0GCSqGSIb3DQEBCwUAA4IBAQCv
+JGTTzT//maKxaFB6gxVSzoDP4T0fqOlnY2os+raClDC2HTmd0nEiB7/L/e1ju7oe
+6NNCREx++zT9qKuy7WKHo4O3fzs1Lq6fRALAEWbi/PhuqAX6O6G1QltjTqrsGWha
+e9UQ/L/UZ8J5gtS2HxFwBuX0RC4iiUrAG0x1URS2EYKqZ0Ldl4YPmcxFS0kjwwlX
+0BJi/tGyoXmG6HynDQ0NjpmkBQhOzKOAR7pRIrc6kyXVNuaOjG3YN+sXoHH7d1rr
+iEZuZIv505acVHFa9ZbgF7kSA8UoxLFPiNqVo9T3arZqI4cEB5zTQ3LBuC3SQDil
+dOuwl9+50wui3/oatOaX
+-----END CERTIFICATE-----

@@ -1,0 +1,283 @@
+menu "Wi-Fi Configuration"
+
+    config WIFI_SSID
+        string "WiFi SSID"
+        default "ESP_ENTERPRISE_AP"
+        help
+            SSID (network name) for the hydroponic system to connect to.
+            Only used when "Wi-Fi Setup from the App (Bluetooth)" is OFF.
+
+            University of Michigan MWireless:
+              SSID: MWireless
+              Wi-Fi configuration: WPA2_ENT
+              Validate server: y, Use default cert bundle: y
+              Server certificate domain validation: y, domain radius.umnet.umich.edu
+              EAP method: PEAP, Phase2 for PEAP: MSCHAPV2
+              EAP ID and EAP USERNAME: your uniqname, EAP PASSWORD: your password
+
+    choice
+        prompt "Wi-Fi configuration to be used"
+        default WPA3_ENTERPRISE
+        config WPA2_ENTERPRISE
+            bool "WPA2_ENT"
+        config WPA3_ENTERPRISE
+            bool "WPA3_ENT"
+        config WPA3_192BIT_ENTERPRISE
+            bool "WPA3_192BIT_ENT"
+            depends on SOC_WIFI_GCMP_SUPPORT
+            select ESP_WIFI_GCMP_SUPPORT
+            select ESP_WIFI_GMAC_SUPPORT
+            select ESP_WIFI_SUITE_B_192
+        config WPA2_PERSONAL
+            bool "WPA2_PERSONAL"
+        config WPA3_PERSONAL
+            bool "WPA3_PERSONAL"
+    endchoice
+
+    config WIFI_PASSWORD
+        string "Wi-Fi password"
+        depends on WPA2_PERSONAL || WPA3_PERSONAL
+        default ""
+        help
+            Password for WPA2/WPA3 Personal Wi-Fi authentication.
+
+    if WPA2_ENTERPRISE || WPA3_ENTERPRISE || WPA3_192BIT_ENTERPRISE
+        if WPA2_ENTERPRISE
+            config VALIDATE_SERVER_CERT
+                bool "Validate server"
+                default y
+                help
+                    Validate the servers' certificate using CA cert.
+        endif
+
+        if !WPA2_ENTERPRISE
+            config VALIDATE_SERVER_CERT
+                bool
+                default y
+        endif
+
+        choice
+            prompt "EAP method for the hydroponic system to use"
+            default EAP_METHOD_TLS
+            config EAP_METHOD_TLS
+                bool "TLS"
+            config EAP_METHOD_PEAP
+                bool "PEAP"
+            config EAP_METHOD_TTLS
+                bool "TTLS"
+        endchoice
+
+        config EAP_METHOD
+            int
+            default 0 if EAP_METHOD_TLS
+            default 1 if EAP_METHOD_PEAP
+            default 2 if EAP_METHOD_TTLS
+
+        choice
+            prompt "Phase2 method for TTLS"
+            depends on EAP_METHOD_TTLS
+            default EAP_METHOD_TTLS_PHASE2_MSCHAPV2
+            config EAP_METHOD_TTLS_PHASE2_MSCHAPV2
+                bool "MSCHAPV2"
+            config EAP_METHOD_TTLS_PHASE2_MSCHAP
+                bool "MSCHAP"
+            config EAP_METHOD_TTLS_PHASE2_PAP
+                bool "PAP"
+            config EAP_METHOD_TTLS_PHASE2_CHAP
+                bool "CHAP"
+        endchoice
+
+        # ================================================================================
+        # Got this code from ChatGPT -- trying to use ESP's default trusted cert bundle
+        config EXAMPLE_USE_DEFAULT_CERT_BUNDLE
+            bool "Use default cert bundle"
+            depends on EXAMPLE_VALIDATE_SERVER_CERT
+        default n
+        # ================================================================================
+
+        choice
+            prompt "Phase2 method for PEAP"
+            depends on EAP_METHOD_PEAP
+            default EAP_METHOD_PEAP_PHASE2_MSCHAPV2
+            config EAP_METHOD_PEAP_PHASE2_MSCHAPV2
+                bool "MSCHAPV2"
+            config EAP_METHOD_PEAP_PHASE2_MSCHAP
+                bool "MSCHAP"
+            config EAP_METHOD_PEAP_PHASE2_PAP
+                bool "PAP"
+            config EAP_METHOD_PEAP_PHASE2_CHAP
+                bool "CHAP"
+        endchoice
+        
+
+        config EAP_METHOD_TTLS_PHASE_2
+            int
+            default 1 if EAP_METHOD_TTLS_PHASE2_MSCHAPV2
+            default 2 if EAP_METHOD_TTLS_PHASE2_MSCHAP
+            default 3 if EAP_METHOD_TTLS_PHASE2_PAP
+            default 4 if EAP_METHOD_TTLS_PHASE2_CHAP
+
+        config EAP_METHOD_PEAP_PHASE_2
+            int
+            default 1 if EAP_METHOD_PEAP_PHASE2_MSCHAPV2
+            default 2 if EAP_METHOD_PEAP_PHASE2_MSCHAP
+            default 3 if EAP_METHOD_PEAP_PHASE2_PAP
+            default 4 if EAP_METHOD_PEAP_PHASE2_CHAP
+
+        config EAP_ID
+            string "EAP ID"
+            default "hydroponic system@espressif.com"
+            help
+                Identity in phase 1 of EAP procedure.
+
+        config EAP_USERNAME
+            string "EAP USERNAME"
+            depends on EAP_METHOD_PEAP || EAP_METHOD_TTLS
+            default "espressif"
+            help
+                Username for EAP method (valid for PEAP and TTLS).
+
+        config EAP_PASSWORD
+            string "EAP PASSWORD"
+            depends on EAP_METHOD_PEAP || EAP_METHOD_TTLS
+            default "test11"
+            help
+                Password for EAP method (valid for PEAP and TTLS).
+
+        config USE_DEFAULT_CERT_BUNDLE
+            bool "Use default cert bundle"
+            depends on VALIDATE_SERVER_CERT
+            default n
+            help
+                Use default CA certificate bundle for WiFi enterprise connection
+
+        config VALIDATE_SERVER_CERT_DOMAIN
+            bool "Enable server certificate domain validation"
+            depends on VALIDATE_SERVER_CERT
+            default n
+            help
+                Enable validation of the server certificate's domain name.
+
+        config SERVER_CERT_DOMAIN
+            string "Expected server certificate domain"
+            depends on VALIDATE_SERVER_CERT_DOMAIN
+            default "espressif.com"
+            help
+                Specify the expected domain name for the server certificate.
+                The connection will be accepted only if the server certificate matches this domain.
+    endif
+endmenu
+menu "Wi-Fi Setup from the App (Bluetooth)"
+
+    config HYDRO_BLE_PROVISIONING
+        bool "Set up Wi-Fi from the phone app over Bluetooth"
+        depends on BT_ENABLED
+        default y
+        help
+            The first time (or after the BOOT button is held for 3 s), the board
+            opens Bluetooth setup and the app sends it a Wi-Fi name and password,
+            which are saved in flash. After that it uses Wi-Fi only.
+            Needs, in menuconfig:
+              - Component config > Bluetooth: enabled, Host = NimBLE
+              - Arduino Configuration > Include only specific Arduino libraries: on,
+                with BLE, BluetoothSerial, SimpleBLE, WiFiProv, RainMaker, ESP_SR,
+                ESP_Video, Zigbee, Matter, OpenThread and Insights turned off
+                (the Arduino BLE library does not compile with NimBLE on IDF 5.5.1).
+            When off, the SSID/password in "Wi-Fi Configuration" are used instead.
+            Bluetooth setup only supports personal (password) networks, not WPA2-Enterprise.
+
+    config HYDRO_PROV_POP
+        string "Setup code"
+        depends on HYDRO_BLE_PROVISIONING
+        default "hydro473"
+        help
+            Code the user types in the app to set up this tank (proof of
+            possession). Change it for a real product.
+
+    config HYDRO_PROV_REOPEN_AFTER_S
+        int "Reopen Bluetooth setup if saved Wi-Fi is unreachable for (seconds, 0 = never)"
+        depends on HYDRO_BLE_PROVISIONING
+        range 0 86400
+        default 60
+
+    config HYDRO_PROV_RESET_GPIO
+        int "Button to forget Wi-Fi (hold 3 s, -1 = none)"
+        depends on HYDRO_BLE_PROVISIONING
+        range -1 48
+        default 0
+        help
+            GPIO 0 is the BOOT button on ESP32-S3 dev boards.
+
+endmenu
+menu "Hydroponic Server (MQTT)"
+
+    config HYDRO_MQTT_ENABLE
+        bool "Connect to the cloud server"
+        default y
+        help
+            Send sensor readings to the MQTT broker and receive settings and
+            commands from the mobile app. The system keeps running on its last
+            saved settings when the server can't be reached.
+
+    config HYDRO_MQTT_BROKER_URI
+        string "Broker URI"
+        depends on HYDRO_MQTT_ENABLE
+        default "mqtt://129.80.250.184:1883"
+        help
+            Address of the MQTT broker, e.g. mqtt://129.80.250.184:1883
+
+    config HYDRO_MQTT_USERNAME
+        string "Broker username"
+        depends on HYDRO_MQTT_ENABLE
+        default "device"
+
+    config HYDRO_MQTT_PASSWORD
+        string "Broker password"
+        depends on HYDRO_MQTT_ENABLE
+        default ""
+        help
+            DEVICE_PASSWORD from the server's credentials file. Never commit it.
+
+    config HYDRO_DEVICE_ID
+        string "Device ID"
+        depends on HYDRO_MQTT_ENABLE
+        default "tank1"
+        help
+            Name of this tank on the server. Topics are hydro/<device id>/...
+
+    config HYDRO_TELEMETRY_PERIOD_S
+        int "Seconds between sensor reports"
+        depends on HYDRO_MQTT_ENABLE
+        range 1 3600
+        default 10
+
+    config HYDRO_SEND_LOGS
+        bool "Send log messages to the server"
+        depends on HYDRO_MQTT_ENABLE
+        default y
+        help
+            Send status messages (pump on/off, doses, readings) to the server
+            as "log" events, for debugging. Turn off for the final product:
+            readings, events and alerts are still sent.
+
+    config HYDRO_CAMERA_PERIOD_S
+        int "Extra seconds between camera pictures (0 = only when lights switch)"
+        range 0 86400
+        default 600
+        help
+            The camera always takes a picture right after the grow lights turn
+            on and right before they turn off. This adds extra pictures at this
+            interval. The request (hydro/<device id>/camera/request) is only
+            sent while no pump, dosing pump or mixer is running, and they wait
+            until the camera says it's done, so the two never draw current
+            together.
+
+    config HYDRO_CAMERA_TIMEOUT_S
+        int "Seconds to wait for the camera to finish a picture"
+        range 5 120
+        default 30
+        help
+            The pumps and mixer stay paused for at most this long if the camera
+            doesn't answer.
+
+endmenu

@@ -1,0 +1,37 @@
+# Shared build settings. ESP-IDF applies these only when it creates a fresh
+# sdkconfig (first build, or after deleting sdkconfig); your own menuconfig
+# changes are never overwritten.
+#
+# Not in here on purpose: Wi-Fi names/passwords and the MQTT broker password.
+# Each person sets "Hydroponic Server (MQTT) > Broker password" in menuconfig.
+
+CONFIG_IDF_TARGET="esp32s3"
+
+# Arduino-ESP32 needs a 1000 Hz FreeRTOS tick.
+CONFIG_FREERTOS_HZ=1000
+
+# App is ~1.3 MB, larger than the default 1 MB partition.
+CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE=y
+
+# Bluetooth for the one-time Wi-Fi setup from the phone app (main/src/hydro_prov.c).
+CONFIG_BT_ENABLED=y
+CONFIG_BT_NIMBLE_ENABLED=y
+
+# Leave out unused Arduino libraries. Arduino's BLE library doesn't compile with
+# NimBLE on ESP-IDF 5.5.1, and ESP_SR depends on a library that isn't built.
+CONFIG_ARDUINO_SELECTIVE_COMPILATION=y
+# CONFIG_ARDUINO_SELECTIVE_BLE is not set
+# CONFIG_ARDUINO_SELECTIVE_BluetoothSerial is not set
+# CONFIG_ARDUINO_SELECTIVE_SimpleBLE is not set
+# CONFIG_ARDUINO_SELECTIVE_WiFiProv is not set
+# CONFIG_ARDUINO_SELECTIVE_RainMaker is not set
+# CONFIG_ARDUINO_SELECTIVE_ESP_SR is not set
+# CONFIG_ARDUINO_SELECTIVE_ESP_Video is not set
+# CONFIG_ARDUINO_SELECTIVE_Zigbee is not set
+# CONFIG_ARDUINO_SELECTIVE_Matter is not set
+# CONFIG_ARDUINO_SELECTIVE_OpenThread is not set
+# CONFIG_ARDUINO_SELECTIVE_Insights is not set
+
+# Wi-Fi setup over BLE (main/src/hydro_prov.c) uses protocomm security 1. ESP-IDF 5.5 turns it
+# on by default but 6.x turns it off, so set it explicitly.
+CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_1=y
