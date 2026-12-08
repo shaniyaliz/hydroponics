@@ -1,10 +1,10 @@
 # Automated Hydroponics System
 
-A custom ESP32-S3 board that monitors water quality and automatically doses nutrients, circulates water and runs grow lights, with remote monitoring over Wi-Fi.
+A custom ESP32 board with water-quality sensors, pumps and grow lights, and a closed-loop controller that keeps plants in ideal growing conditions.
 
 Built for EECS 473 (Advanced Embedded Systems) at the University of Michigan.
 
-**More details:** [shaniya.me/#eecs473](https://shaniya.me/#eecs473)
+**More details:** (https://shaniyat.netlify.app/#eecs473)
 
 ## Why
 
@@ -31,5 +31,4 @@ Hydroponic plants need water quality kept in a narrow range, which usually means
 | `main/src/water_level.cpp`, `water_flow.cpp` | Water-level and flow sensor drivers |
 | `main/src/grow_light.cpp` | Grow-light control |
 | `main/src/wifi.c`, `hydro_prov.c`, `hydro_mqtt.c` | Wi-Fi, Bluetooth provisioning and MQTT |
-| `WebGUI/server.js`, `WebGUI/index.html` | Web dashboard |
 | `PCB_V1.kicad_*` | Custom PCB schematic and layout |
