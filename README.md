@@ -17,7 +17,6 @@ Hydroponic plants need water quality kept in a narrow range, which usually means
 | Sensing | pH, TDS and water-temperature sensors read through an ADS1115 ADC and a DS18B20 probe, plus an ultrasonic water-level sensor and a flow sensor |
 | Control | Closed-loop control drives the dosing pumps, water pump and mixer motor to keep nutrients and circulation in range |
 | Lighting | The board switches the grow lights on and off |
-| Connectivity | Wi-Fi set up over Bluetooth, with sensor data sent over MQTT (TLS) to a Node.js web dashboard |
 
 **Hardware:** custom ESP32-S3 PCB (KiCad), pH and TDS sensors, DS18B20 temperature probe, ADS1115 ADC, ultrasonic water-level sensor, dosing pumps, water pump, mixer motor, grow lights
 
@@ -30,5 +29,4 @@ Hydroponic plants need water quality kept in a narrow range, which usually means
 | `main/src/pH_sensor.cpp`, `tds_sensor.cpp`, `water_temperature.cpp` | Water-quality sensor drivers |
 | `main/src/water_level.cpp`, `water_flow.cpp` | Water-level and flow sensor drivers |
 | `main/src/grow_light.cpp` | Grow-light control |
-| `main/src/wifi.c`, `hydro_prov.c`, `hydro_mqtt.c` | Wi-Fi, Bluetooth provisioning and MQTT |
 | `PCB_V1.kicad_*` | Custom PCB schematic and layout |
